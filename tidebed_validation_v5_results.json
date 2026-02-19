@@ -1,0 +1,722 @@
+[
+  {
+    "target": "DT_0017",
+    "target_name": "대산",
+    "ref": "DT_0050",
+    "ref_name": "태안",
+    "dist_km": 19.9,
+    "tidebed_ref": "대산",
+    "tidebed_ref_code": "DT_0017",
+    "ratio": 0.9961,
+    "time_shift": -8.0,
+    "common_hours": 72,
+    "A": {
+      "mae": 19.52,
+      "rmse": 23.13,
+      "bias": 5.55
+    },
+    "B": {
+      "mae": 10.73,
+      "rmse": 14.01,
+      "bias": 7.71
+    },
+    "C": {
+      "mae": 10.22,
+      "rmse": 13.25,
+      "bias": 5.83
+    },
+    "D1_tidebed_ref": {
+      "mae": 1.85,
+      "rmse": 2.04,
+      "bias": -1.85
+    },
+    "D2_our_ref": {
+      "mae": 10.39,
+      "rmse": 11.19,
+      "bias": 10.39
+    },
+    "F_ai_grid": {
+      "mae": 28.74,
+      "rmse": 34.38,
+      "bias": 21.63
+    },
+    "G_ai_direct": {
+      "mae": 22.11,
+      "rmse": 26.29,
+      "bias": 6.25
+    },
+    "ref_ai_mae": 24.84
+  },
+  {
+    "target": "DT_0050",
+    "target_name": "태안",
+    "ref": "DT_0017",
+    "ref_name": "대산",
+    "dist_km": 19.9,
+    "tidebed_ref": "태안",
+    "tidebed_ref_code": "DT_0050",
+    "ratio": 0.9615,
+    "time_shift": -3.0,
+    "common_hours": 72,
+    "A": {
+      "mae": 22.11,
+      "rmse": 27.02,
+      "bias": -18.06
+    },
+    "B": {
+      "mae": 11.89,
+      "rmse": 14.6,
+      "bias": -4.58
+    },
+    "C": {
+      "mae": 20.5,
+      "rmse": 24.93,
+      "bias": -17.91
+    },
+    "D1_tidebed_ref": {
+      "mae": 13.51,
+      "rmse": 15.62,
+      "bias": -13.51
+    },
+    "D2_our_ref": {
+      "mae": 25.32,
+      "rmse": 27.18,
+      "bias": -25.32
+    },
+    "F_ai_grid": {
+      "mae": 29.18,
+      "rmse": 35.84,
+      "bias": -19.32
+    },
+    "G_ai_direct": {
+      "mae": 24.84,
+      "rmse": 28.63,
+      "bias": 11.29
+    },
+    "ref_ai_mae": 22.11
+  },
+  {
+    "target": "DT_0024",
+    "target_name": "장항",
+    "ref": "DT_0051",
+    "ref_name": "서천마량",
+    "dist_km": 20.4,
+    "tidebed_ref": "장항",
+    "tidebed_ref_code": "DT_0024",
+    "ratio": 1.0,
+    "time_shift": 0.0,
+    "common_hours": 72,
+    "A": {
+      "mae": 8.68,
+      "rmse": 11.07,
+      "bias": -0.81
+    },
+    "B": {
+      "mae": 8.66,
+      "rmse": 11.06,
+      "bias": -0.39
+    },
+    "C": {
+      "mae": 8.69,
+      "rmse": 11.08,
+      "bias": -0.8
+    },
+    "D1_tidebed_ref": {
+      "mae": 0.41,
+      "rmse": 0.41,
+      "bias": -0.41
+    },
+    "D2_our_ref": {
+      "mae": 8.77,
+      "rmse": 10.56,
+      "bias": 8.02
+    },
+    "F_ai_grid": {
+      "mae": 32.5,
+      "rmse": 37.14,
+      "bias": 24.13
+    },
+    "G_ai_direct": {
+      "mae": 24.72,
+      "rmse": 28.16,
+      "bias": 15.09
+    },
+    "ref_ai_mae": 26.55
+  },
+  {
+    "target": "DT_0017",
+    "target_name": "대산",
+    "ref": "DT_0043",
+    "ref_name": "영흥도",
+    "dist_km": 31.7,
+    "tidebed_ref": "대산",
+    "tidebed_ref_code": "DT_0017",
+    "ratio": 0.9961,
+    "time_shift": -8.0,
+    "common_hours": 72,
+    "A": {
+      "mae": 19.52,
+      "rmse": 23.13,
+      "bias": 5.55
+    },
+    "B": {
+      "mae": 10.73,
+      "rmse": 14.01,
+      "bias": 7.71
+    },
+    "C": {
+      "mae": 10.22,
+      "rmse": 13.25,
+      "bias": 5.83
+    },
+    "D1_tidebed_ref": {
+      "mae": 1.85,
+      "rmse": 2.04,
+      "bias": -1.85
+    },
+    "D2_our_ref": {
+      "mae": 7.22,
+      "rmse": 8.05,
+      "bias": 6.99
+    },
+    "F_ai_grid": {
+      "mae": 25.48,
+      "rmse": 30.2,
+      "bias": 21.82
+    },
+    "G_ai_direct": {
+      "mae": 22.11,
+      "rmse": 26.29,
+      "bias": 6.25
+    },
+    "ref_ai_mae": 21.54
+  },
+  {
+    "target": "DT_0043",
+    "target_name": "영흥도",
+    "ref": "DT_0017",
+    "ref_name": "대산",
+    "dist_km": 31.7,
+    "tidebed_ref": "영흥도",
+    "tidebed_ref_code": "DT_0043",
+    "ratio": 1.0028,
+    "time_shift": 1.0,
+    "common_hours": 71,
+    "A": {
+      "mae": 10.55,
+      "rmse": 12.42,
+      "bias": -0.01
+    },
+    "B": {
+      "mae": 11.11,
+      "rmse": 13.38,
+      "bias": -1.3
+    },
+    "C": {
+      "mae": 11.03,
+      "rmse": 13.13,
+      "bias": -0.05
+    },
+    "D1_tidebed_ref": {
+      "mae": 1.26,
+      "rmse": 1.41,
+      "bias": 1.26
+    },
+    "D2_our_ref": {
+      "mae": 7.81,
+      "rmse": 8.65,
+      "bias": -7.65
+    },
+    "F_ai_grid": {
+      "mae": 21.33,
+      "rmse": 25.37,
+      "bias": -1.45
+    },
+    "G_ai_direct": {
+      "mae": 21.67,
+      "rmse": 25.59,
+      "bias": 14.93
+    },
+    "ref_ai_mae": 22.11
+  },
+  {
+    "target": "DT_0043",
+    "target_name": "영흥도",
+    "ref": "DT_0044",
+    "ref_name": "영종대교",
+    "dist_km": 35.8,
+    "tidebed_ref": "영흥도",
+    "tidebed_ref_code": "DT_0043",
+    "ratio": 1.0028,
+    "time_shift": 1.0,
+    "common_hours": 71,
+    "A": {
+      "mae": 10.55,
+      "rmse": 12.42,
+      "bias": -0.01
+    },
+    "B": {
+      "mae": 11.11,
+      "rmse": 13.38,
+      "bias": -1.3
+    },
+    "C": {
+      "mae": 11.03,
+      "rmse": 13.13,
+      "bias": -0.05
+    },
+    "D1_tidebed_ref": {
+      "mae": 1.26,
+      "rmse": 1.41,
+      "bias": 1.26
+    },
+    "D2_our_ref": {
+      "mae": 6.68,
+      "rmse": 7.59,
+      "bias": 5.73
+    },
+    "F_ai_grid": {
+      "mae": 19.73,
+      "rmse": 23.32,
+      "bias": 7.89
+    },
+    "G_ai_direct": {
+      "mae": 21.67,
+      "rmse": 25.59,
+      "bias": 14.93
+    },
+    "ref_ai_mae": 19.8
+  },
+  {
+    "target": "DT_0044",
+    "target_name": "영종대교",
+    "ref": "DT_0065",
+    "ref_name": "덕적도",
+    "dist_km": 61.8,
+    "tidebed_ref": "경인항",
+    "tidebed_ref_code": "DT_0044",
+    "ratio": 0.9989,
+    "time_shift": 0.0,
+    "common_hours": 72,
+    "A": {
+      "mae": 14.47,
+      "rmse": 17.54,
+      "bias": -1.52
+    },
+    "B": {
+      "mae": 14.02,
+      "rmse": 17.49,
+      "bias": -5.39
+    },
+    "C": {
+      "mae": 14.38,
+      "rmse": 18.11,
+      "bias": -6.88
+    },
+    "D1_tidebed_ref": {
+      "mae": 1.5,
+      "rmse": 1.53,
+      "bias": -1.5
+    },
+    "D2_our_ref": {
+      "mae": 14.65,
+      "rmse": 16.06,
+      "bias": -14.24
+    },
+    "F_ai_grid": {
+      "mae": 25.55,
+      "rmse": 29.66,
+      "bias": 15.34
+    },
+    "G_ai_direct": {
+      "mae": 19.8,
+      "rmse": 23.42,
+      "bias": 2.46
+    },
+    "ref_ai_mae": 31.12
+  },
+  {
+    "target": "DT_0065",
+    "target_name": "덕적도",
+    "ref": "DT_0044",
+    "ref_name": "영종대교",
+    "dist_km": 61.8,
+    "tidebed_ref": "굴업도",
+    "tidebed_ref_code": "DT_0065",
+    "ratio": 1.0291,
+    "time_shift": 4.0,
+    "common_hours": 71,
+    "A": {
+      "mae": 20.6,
+      "rmse": 25.19,
+      "bias": -14.78
+    },
+    "B": {
+      "mae": 11.2,
+      "rmse": 14.5,
+      "bias": 7.23
+    },
+    "C": {
+      "mae": 16.52,
+      "rmse": 20.48,
+      "bias": 16.12
+    },
+    "D1_tidebed_ref": {
+      "mae": 8.84,
+      "rmse": 10.67,
+      "bias": 8.67
+    },
+    "D2_our_ref": {
+      "mae": 22.4,
+      "rmse": 24.9,
+      "bias": 22.05
+    },
+    "F_ai_grid": {
+      "mae": 28.06,
+      "rmse": 33.79,
+      "bias": 24.26
+    },
+    "G_ai_direct": {
+      "mae": 31.19,
+      "rmse": 37.23,
+      "bias": 29.67
+    },
+    "ref_ai_mae": 19.8
+  },
+  {
+    "target": "DT_0056",
+    "target_name": "부산항신항",
+    "ref": "DT_0061",
+    "ref_name": "삼천포",
+    "dist_km": 66.5,
+    "tidebed_ref": "부산항신항",
+    "tidebed_ref_code": "DT_0056",
+    "ratio": 0.9803,
+    "time_shift": -1.0,
+    "common_hours": 72,
+    "A": {
+      "mae": 6.51,
+      "rmse": 8.4,
+      "bias": -5.52
+    },
+    "B": {
+      "mae": 5.96,
+      "rmse": 7.64,
+      "bias": -3.84
+    },
+    "C": {
+      "mae": 6.47,
+      "rmse": 8.4,
+      "bias": -5.48
+    },
+    "D1_tidebed_ref": {
+      "mae": 1.73,
+      "rmse": 2.04,
+      "bias": -1.72
+    },
+    "D2_our_ref": {
+      "mae": 4.3,
+      "rmse": 5.29,
+      "bias": -2.5
+    },
+    "F_ai_grid": {
+      "mae": 17.4,
+      "rmse": 20.42,
+      "bias": -4.57
+    },
+    "G_ai_direct": {
+      "mae": 8.11,
+      "rmse": 9.82,
+      "bias": 3.35
+    },
+    "ref_ai_mae": 16.41
+  },
+  {
+    "target": "DT_0024",
+    "target_name": "장항",
+    "ref": "DT_0037",
+    "ref_name": "어청도",
+    "dist_km": 100.7,
+    "tidebed_ref": "장항",
+    "tidebed_ref_code": "DT_0024",
+    "ratio": 1.0,
+    "time_shift": 0.0,
+    "common_hours": 24,
+    "A": {
+      "mae": 7.0,
+      "rmse": 9.03,
+      "bias": -1.05
+    },
+    "B": {
+      "mae": 7.12,
+      "rmse": 9.1,
+      "bias": -0.71
+    },
+    "C": {
+      "mae": 7.09,
+      "rmse": 9.14,
+      "bias": -1.12
+    },
+    "D1_tidebed_ref": {
+      "mae": 0.41,
+      "rmse": 0.41,
+      "bias": -0.41
+    },
+    "D2_our_ref": {
+      "mae": 4.9,
+      "rmse": 6.51,
+      "bias": 1.37
+    },
+    "F_ai_grid": {
+      "mae": 41.67,
+      "rmse": 49.03,
+      "bias": 31.65
+    },
+    "G_ai_direct": {
+      "mae": 21.3,
+      "rmse": 25.59,
+      "bias": 12.09
+    },
+    "ref_ai_mae": 38.94
+  },
+  {
+    "target": "DT_0037",
+    "target_name": "어청도",
+    "ref": "DT_0024",
+    "ref_name": "장항",
+    "dist_km": 100.7,
+    "tidebed_ref": "어청도",
+    "tidebed_ref_code": "DT_0037",
+    "ratio": 0.8677,
+    "time_shift": 5.0,
+    "common_hours": 71,
+    "A": {
+      "mae": 37.81,
+      "rmse": 44.32,
+      "bias": -37.18
+    },
+    "B": {
+      "mae": 9.9,
+      "rmse": 12.32,
+      "bias": -2.63
+    },
+    "C": {
+      "mae": 38.51,
+      "rmse": 45.26,
+      "bias": -37.51
+    },
+    "D1_tidebed_ref": {
+      "mae": 35.25,
+      "rmse": 41.38,
+      "bias": -35.23
+    },
+    "D2_our_ref": {
+      "mae": 37.14,
+      "rmse": 42.98,
+      "bias": -37.14
+    },
+    "F_ai_grid": {
+      "mae": 33.94,
+      "rmse": 42.54,
+      "bias": -23.98
+    },
+    "G_ai_direct": {
+      "mae": 38.94,
+      "rmse": 45.45,
+      "bias": 30.28
+    },
+    "ref_ai_mae": 24.72
+  },
+  {
+    "target": "DT_0037",
+    "target_name": "어청도",
+    "ref": "DT_0050",
+    "ref_name": "태안",
+    "dist_km": 101.5,
+    "tidebed_ref": "어청도",
+    "tidebed_ref_code": "DT_0037",
+    "ratio": 0.8677,
+    "time_shift": 5.0,
+    "common_hours": 71,
+    "A": {
+      "mae": 37.81,
+      "rmse": 44.32,
+      "bias": -37.18
+    },
+    "B": {
+      "mae": 9.9,
+      "rmse": 12.32,
+      "bias": -2.63
+    },
+    "C": {
+      "mae": 38.51,
+      "rmse": 45.26,
+      "bias": -37.51
+    },
+    "D1_tidebed_ref": {
+      "mae": 35.25,
+      "rmse": 41.38,
+      "bias": -35.23
+    },
+    "D2_our_ref": {
+      "mae": 34.0,
+      "rmse": 40.89,
+      "bias": -33.33
+    },
+    "F_ai_grid": {
+      "mae": 40.64,
+      "rmse": 46.81,
+      "bias": -23.64
+    },
+    "G_ai_direct": {
+      "mae": 38.94,
+      "rmse": 45.45,
+      "bias": 30.28
+    },
+    "ref_ai_mae": 24.84
+  },
+  {
+    "target": "DT_0024",
+    "target_name": "장항",
+    "ref": "DT_0065",
+    "ref_name": "덕적도",
+    "dist_km": 150.3,
+    "tidebed_ref": "장항",
+    "tidebed_ref_code": "DT_0024",
+    "ratio": 1.0,
+    "time_shift": 0.0,
+    "common_hours": 72,
+    "A": {
+      "mae": 8.68,
+      "rmse": 11.07,
+      "bias": -0.81
+    },
+    "B": {
+      "mae": 8.66,
+      "rmse": 11.06,
+      "bias": -0.39
+    },
+    "C": {
+      "mae": 8.69,
+      "rmse": 11.08,
+      "bias": -0.8
+    },
+    "D1_tidebed_ref": {
+      "mae": 0.41,
+      "rmse": 0.41,
+      "bias": -0.41
+    },
+    "D2_our_ref": {
+      "mae": 9.07,
+      "rmse": 11.24,
+      "bias": -8.17
+    },
+    "F_ai_grid": {
+      "mae": 24.86,
+      "rmse": 30.41,
+      "bias": 21.45
+    },
+    "G_ai_direct": {
+      "mae": 24.72,
+      "rmse": 28.16,
+      "bias": 15.09
+    },
+    "ref_ai_mae": 31.12
+  },
+  {
+    "target": "DT_0065",
+    "target_name": "덕적도",
+    "ref": "DT_0024",
+    "ref_name": "장항",
+    "dist_km": 150.3,
+    "tidebed_ref": "굴업도",
+    "tidebed_ref_code": "DT_0065",
+    "ratio": 1.0291,
+    "time_shift": 4.0,
+    "common_hours": 71,
+    "A": {
+      "mae": 20.6,
+      "rmse": 25.19,
+      "bias": -14.78
+    },
+    "B": {
+      "mae": 11.2,
+      "rmse": 14.5,
+      "bias": 7.23
+    },
+    "C": {
+      "mae": 16.52,
+      "rmse": 20.48,
+      "bias": 16.12
+    },
+    "D1_tidebed_ref": {
+      "mae": 8.84,
+      "rmse": 10.67,
+      "bias": 8.67
+    },
+    "D2_our_ref": {
+      "mae": 16.83,
+      "rmse": 19.97,
+      "bias": 16.56
+    },
+    "F_ai_grid": {
+      "mae": 36.79,
+      "rmse": 42.0,
+      "bias": 32.17
+    },
+    "G_ai_direct": {
+      "mae": 31.19,
+      "rmse": 37.23,
+      "bias": 29.67
+    },
+    "ref_ai_mae": 24.72
+  },
+  {
+    "target": "DT_0024",
+    "target_name": "장항",
+    "ref": "DT_0049",
+    "ref_name": "광양",
+    "dist_km": 152.7,
+    "tidebed_ref": "장항",
+    "tidebed_ref_code": "DT_0024",
+    "ratio": 1.0,
+    "time_shift": 0.0,
+    "common_hours": 72,
+    "A": {
+      "mae": 8.68,
+      "rmse": 11.07,
+      "bias": -0.81
+    },
+    "B": {
+      "mae": 8.66,
+      "rmse": 11.06,
+      "bias": -0.39
+    },
+    "C": {
+      "mae": 8.69,
+      "rmse": 11.08,
+      "bias": -0.8
+    },
+    "D1_tidebed_ref": {
+      "mae": 0.41,
+      "rmse": 0.41,
+      "bias": -0.41
+    },
+    "D2_our_ref": {
+      "mae": 12.46,
+      "rmse": 15.85,
+      "bias": 1.25
+    },
+    "F_ai_grid": {
+      "mae": 17.78,
+      "rmse": 21.92,
+      "bias": 9.42
+    },
+    "G_ai_direct": {
+      "mae": 24.72,
+      "rmse": 28.16,
+      "bias": 15.09
+    },
+    "ref_ai_mae": 14.09
+  }
+]

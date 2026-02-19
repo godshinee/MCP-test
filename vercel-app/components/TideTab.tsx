@@ -10,19 +10,18 @@ import { fillNearestNeighbor, movingAverage } from "@/lib/interpolate";
 import type { TideDataPoint, TidePredictionResponse } from "@/lib/types";
 
 // --- Accuracy helpers ---
-/** MAPE: Mean Absolute Percentage Error (표준 MAPE: 각 실측값 대비 오차 비율) */
-function calcMape(
+/** nMAE: Normalized MAE (조차 범위 대비 정규화 오차율, %)
+ *  조위는 0 근처 값이 빈번해 표준 MAPE가 발산하므로 nMAE 사용.
+ *  nMAE = MAE / (max - min) × 100 */
+function calcNmae(
   pairs: { actual: number; pred: number }[],
 ): number | null {
   if (pairs.length === 0) return null;
-  // |actual| > 1인 값만 사용 (0 근처 값 제외하여 발산 방지)
-  const valid = pairs.filter((p) => Math.abs(p.actual) > 1);
-  if (valid.length === 0) return null;
-  const sumPctErr = valid.reduce(
-    (acc, p) => acc + Math.abs(p.pred - p.actual) / Math.abs(p.actual),
-    0,
-  );
-  return (sumPctErr / valid.length) * 100;
+  const actuals = pairs.map((p) => p.actual);
+  const range = Math.max(...actuals) - Math.min(...actuals);
+  if (range < 1) return null;
+  const mae = pairs.reduce((acc, p) => acc + Math.abs(p.pred - p.actual), 0) / pairs.length;
+  return (mae / range) * 100;
 }
 
 /** Grade tide MAE (cm) based on region characteristics */
@@ -42,11 +41,11 @@ function tideMaeGrade(mae: number, group: number): GradeLevel {
   return "poor";
 }
 
-/** Grade tide MAPE (%) */
-function mapeGrade(mape: number): GradeLevel {
-  if (mape <= 3) return "excellent";
-  if (mape <= 7) return "good";
-  if (mape <= 15) return "fair";
+/** Grade nMAE (%) — 조차 범위 대비 정규화 오차 */
+function nmaeGrade(nmae: number): GradeLevel {
+  if (nmae <= 3) return "excellent";
+  if (nmae <= 7) return "good";
+  if (nmae <= 12) return "fair";
   return "poor";
 }
 
@@ -303,14 +302,14 @@ export default function TideTab({ initialStationId }: { initialStationId?: strin
     const mae = pairs.reduce((acc, r) => acc + Math.abs(r.pred - r.actual!), 0) / pairs.length;
     // RMSE
     const rmse = Math.sqrt(pairs.reduce((acc, r) => acc + (r.pred - r.actual!) ** 2, 0) / pairs.length);
-    // MAPE
-    const mape = calcMape(pairs.map((r) => ({ actual: r.actual!, pred: r.pred })));
-    return { mae, rmse, mape, count: pairs.length };
+    // nMAE (조차 범위 대비 정규화 오차율)
+    const nmae = calcNmae(pairs.map((r) => ({ actual: r.actual!, pred: r.pred })));
+    return { mae, rmse, nmae, count: pairs.length };
   }, [retroAll]);
 
   // Grades — 클라이언트 계산 MAE 사용
   const maeGradeVal = retroStats ? tideMaeGrade(retroStats.mae, stationGroup) : undefined;
-  const mapeGradeVal = retroStats?.mape != null ? mapeGrade(retroStats.mape) : undefined;
+  const nmaeGradeVal = retroStats?.nmae != null ? nmaeGrade(retroStats.nmae) : undefined;
 
   // Filter retro to the comparison data range
   const tideDataStart = data.length > 0 ? data[0].datetime : "";
@@ -373,66 +372,37 @@ export default function TideTab({ initialStationId }: { initialStationId?: strin
     return count > 0 ? sum / count : null;
   }, [aiPredMap, actualMap]);
 
-  // KHOA vs AI comparison (full period, independent)
+  // KHOA vs AI comparison — 동일 시간대(3-way overlap)에서만 비교 (공정 비교)
   const comparison = useMemo(() => {
-    // KHOA MAE: all (actual, KHOA) pairs
-    let khoaErrSum = 0, khoaCount = 0;
-    for (const d of data) {
-      if (d.tide_level != null && d.khoa_prediction != null) {
-        khoaErrSum += Math.abs(d.tide_level - d.khoa_prediction);
-        khoaCount++;
-      }
-    }
+    // 3-way overlap: 실측 + KHOA + AI 모두 존재하는 시간대만 수집
+    const overlapKhoaPairs: { actual: number; pred: number }[] = [];
+    const overlapAiPairs: { actual: number; pred: number }[] = [];
 
-    // AI MAE: all (actual, AI) pairs
-    let aiErrSum = 0, aiCount = 0;
-    for (const [dt, aiVal] of aiPredMap) {
-      const actual = actualMap.get(dt);
-      if (actual != null) {
-        aiErrSum += Math.abs(aiVal - actual);
-        aiCount++;
-      }
-    }
-
-    if (khoaCount === 0 && aiCount === 0) return null;
-
-    // Head-to-head on 3-way overlap
-    let overlapAiErr = 0, overlapKhoaErr = 0, overlapCount = 0;
     for (const [dt, aiVal] of aiPredMap) {
       const actual = actualMap.get(dt);
       const khoaVal = khoaPredMap.get(dt);
       if (actual != null && khoaVal != null) {
-        overlapAiErr += Math.abs(aiVal - actual);
-        overlapKhoaErr += Math.abs(khoaVal - actual);
-        overlapCount++;
+        overlapKhoaPairs.push({ actual, pred: khoaVal });
+        overlapAiPairs.push({ actual, pred: aiVal });
       }
     }
 
-    // MAPE calculations
-    const khoaPairs: { actual: number; pred: number }[] = [];
-    for (const d of data) {
-      if (d.tide_level != null && d.khoa_prediction != null) {
-        khoaPairs.push({ actual: d.tide_level, pred: d.khoa_prediction });
-      }
-    }
-    const aiPairs: { actual: number; pred: number }[] = [];
-    for (const [dt, aiVal] of aiPredMap) {
-      const actual = actualMap.get(dt);
-      if (actual != null) aiPairs.push({ actual, pred: aiVal });
-    }
+    const overlapCount = overlapKhoaPairs.length;
+    if (overlapCount === 0) return null;
+
+    const khoaMae = overlapKhoaPairs.reduce((s, p) => s + Math.abs(p.pred - p.actual), 0) / overlapCount;
+    const aiMae = overlapAiPairs.reduce((s, p) => s + Math.abs(p.pred - p.actual), 0) / overlapCount;
+    const khoaNmae = calcNmae(overlapKhoaPairs);
+    const aiNmae = calcNmae(overlapAiPairs);
 
     return {
-      khoaMae: khoaCount > 0 ? khoaErrSum / khoaCount : null,
-      khoaMape: calcMape(khoaPairs),
-      khoaCount,
-      aiMae: aiCount > 0 ? aiErrSum / aiCount : null,
-      aiMape: calcMape(aiPairs),
-      aiCount,
-      overlapAiMae: overlapCount > 0 ? overlapAiErr / overlapCount : null,
-      overlapKhoaMae: overlapCount > 0 ? overlapKhoaErr / overlapCount : null,
+      khoaMae,
+      khoaNmae,
+      aiMae,
+      aiNmae,
       overlapCount,
     };
-  }, [data, aiPredMap, khoaPredMap, actualMap]);
+  }, [aiPredMap, khoaPredMap, actualMap]);
 
   // --- Chart builders ---
 
@@ -729,12 +699,12 @@ export default function TideTab({ initialStationId }: { initialStationId?: strin
                   description={`평균 절대 오차 (${retroStats?.count ?? 0}건 회고 검증). MAE = mean(|예측-실측|)`}
                 />
                 <MetricCard
-                  label="MAPE"
-                  value={retroStats?.mape != null ? retroStats.mape.toFixed(2) : "N/A"}
+                  label="nMAE"
+                  value={retroStats?.nmae != null ? retroStats.nmae.toFixed(2) : "N/A"}
                   unit="%"
-                  grade={mapeGradeVal}
+                  grade={nmaeGradeVal}
                   subValue={retroStats ? `${retroStats.count}건 검증` : undefined}
-                  description="실측값 대비 평균 오차 비율. MAPE = mean(|예측-실측|/|실측|). 3% 이하 매우 정확, 7% 이하 정확"
+                  description="조차 범위 대비 정규화 오차율. nMAE = MAE/(최대-최소)×100. 3% 이하 매우 정확, 7% 이하 정확"
                 />
               </div>
 
@@ -962,50 +932,49 @@ export default function TideTab({ initialStationId }: { initialStationId?: strin
               />
             </div>
 
-            {/* KHOA vs AI performance comparison */}
-            {comparison && (comparison.khoaCount > 0 || comparison.aiCount > 0) && (
+            {/* KHOA vs AI performance comparison — 동일 시간대 공정 비교 */}
+            {comparison && (
               <div className="rounded-lg border border-gray-200 bg-white p-4">
                 <h3 className="mb-3 text-sm font-semibold text-gray-800">
                   KHOA 천문조 vs AI 예측 성능 비교
+                  <span className="ml-2 text-xs font-normal text-gray-400">
+                    동일 {comparison.overlapCount}시간 구간 기준
+                  </span>
                 </h3>
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                   <div className="rounded-lg bg-green-50 p-3 text-center">
                     <div className="text-xs text-green-600">KHOA 천문조</div>
                     <div className="mt-1 text-lg font-bold text-green-700">
-                      {comparison.khoaMape != null ? `${comparison.khoaMape.toFixed(2)}%` : "N/A"}
+                      {comparison.khoaNmae != null ? `${comparison.khoaNmae.toFixed(2)}%` : "N/A"}
                     </div>
                     <div className="mt-0.5 text-[10px] text-green-500">
-                      MAE {comparison.khoaMae != null ? comparison.khoaMae.toFixed(1) : "?"}cm | {comparison.khoaCount}건
+                      MAE {comparison.khoaMae.toFixed(1)}cm
                     </div>
                   </div>
                   <div className="rounded-lg bg-orange-50 p-3 text-center">
                     <div className="text-xs text-orange-600">AI (ConvLSTM)</div>
                     <div className="mt-1 text-lg font-bold text-orange-700">
-                      {comparison.aiMape != null ? `${comparison.aiMape.toFixed(2)}%` : "N/A"}
+                      {comparison.aiNmae != null ? `${comparison.aiNmae.toFixed(2)}%` : "N/A"}
                     </div>
                     <div className="mt-0.5 text-[10px] text-orange-500">
-                      MAE {comparison.aiMae != null ? comparison.aiMae.toFixed(1) : "?"}cm | {comparison.aiCount}건
+                      MAE {comparison.aiMae.toFixed(1)}cm
                     </div>
                   </div>
-                  {comparison.overlapCount > 0 && comparison.overlapKhoaMae != null && comparison.overlapAiMae != null && (
-                    <>
-                      <div className="rounded-lg bg-gray-50 p-3 text-center">
-                        <div className="text-xs text-gray-600">차이 (KHOA - AI)</div>
-                        <div className={`mt-1 text-lg font-bold ${comparison.overlapKhoaMae > comparison.overlapAiMae ? "text-orange-600" : "text-green-600"}`}>
-                          {(comparison.overlapKhoaMae - comparison.overlapAiMae) > 0 ? "+" : ""}
-                          {(comparison.overlapKhoaMae - comparison.overlapAiMae).toFixed(1)} <span className="text-xs font-normal">cm</span>
-                        </div>
-                        <div className="mt-0.5 text-[10px] text-gray-400">겹치는 {comparison.overlapCount}시간 기준</div>
-                      </div>
-                      <div className="rounded-lg bg-gray-50 p-3 text-center">
-                        <div className="text-xs text-gray-600">우수 모델</div>
-                        <div className={`mt-1 text-lg font-bold ${comparison.overlapAiMae <= comparison.overlapKhoaMae ? "text-orange-600" : "text-green-600"}`}>
-                          {comparison.overlapAiMae <= comparison.overlapKhoaMae ? "AI" : "KHOA"}
-                        </div>
-                        <div className="mt-0.5 text-[10px] text-gray-400">동일 구간 비교</div>
-                      </div>
-                    </>
-                  )}
+                  <div className="rounded-lg bg-gray-50 p-3 text-center">
+                    <div className="text-xs text-gray-600">MAE 차이</div>
+                    <div className={`mt-1 text-lg font-bold ${comparison.khoaMae > comparison.aiMae ? "text-orange-600" : "text-green-600"}`}>
+                      {(comparison.khoaMae - comparison.aiMae) > 0 ? "+" : ""}
+                      {(comparison.khoaMae - comparison.aiMae).toFixed(1)} <span className="text-xs font-normal">cm</span>
+                    </div>
+                    <div className="mt-0.5 text-[10px] text-gray-400">KHOA - AI</div>
+                  </div>
+                  <div className="rounded-lg bg-gray-50 p-3 text-center">
+                    <div className="text-xs text-gray-600">우수 모델</div>
+                    <div className={`mt-1 text-lg font-bold ${comparison.aiMae <= comparison.khoaMae ? "text-orange-600" : "text-green-600"}`}>
+                      {comparison.aiMae <= comparison.khoaMae ? "AI" : "KHOA"}
+                    </div>
+                    <div className="mt-0.5 text-[10px] text-gray-400">동일 구간 {comparison.overlapCount}h</div>
+                  </div>
                 </div>
               </div>
             )}

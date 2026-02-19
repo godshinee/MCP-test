@@ -71,6 +71,7 @@ export const TIDE_STATIONS: TideStation[] = [
   { id: "DT_0049", name: "광양", lat: 34.9, lon: 127.7, group: 3, region: "남해서부" },
   { id: "DT_0092", name: "여호항", lat: 34.5, lon: 127.5, group: 3, region: "남해서부" },
   { id: "DT_0094", name: "서거차도", lat: 34.1, lon: 126.0, group: 3, region: "남해서부" },
+  { id: "DT_0042", name: "교본초", lat: 36.5, lon: 126.0, group: 3, region: "서해중부" }, // range~288, mean~141 → G3 스케일
   // Group 4: 서해중부
   { id: "DT_0018", name: "군산", lat: 35.975, lon: 126.562, group: 4, region: "서해중부" },
   { id: "DT_0025", name: "보령", lat: 36.408, lon: 126.487, group: 4, region: "서해중부" },
@@ -80,21 +81,20 @@ export const TIDE_STATIONS: TideStation[] = [
   { id: "DT_0017", name: "대산", lat: 36.98, lon: 126.35, group: 4, region: "서해중부" },
   { id: "DT_0024", name: "장항", lat: 36.0, lon: 126.69, group: 4, region: "서해중부" },
   { id: "DT_0037", name: "어청도", lat: 36.12, lon: 125.58, group: 4, region: "서해중부" },
-  { id: "DT_0042", name: "교본초", lat: 36.5, lon: 126.0, group: 4, region: "서해중부" },
   { id: "DT_0051", name: "서천마량", lat: 36.1, lon: 126.5, group: 4, region: "서해중부" },
+  { id: "DT_0032", name: "강화대교", lat: 37.73, lon: 126.53, group: 4, region: "서해북부" }, // range~535, mean~304 → G4 스케일
+  { id: "DT_0066", name: "향화도", lat: 37.1, lon: 126.3, group: 4, region: "서해북부" }, // range~563, mean~316 → G4 스케일
   // Group 5: 서해북부 (초고진폭)
   { id: "DT_0001", name: "인천", lat: 37.452, lon: 126.592, group: 5, region: "서해북부" },
   { id: "DT_0002", name: "평택", lat: 36.967, lon: 126.823, group: 5, region: "서해북부" },
   { id: "DT_0043", name: "영흥도", lat: 37.258, lon: 126.428, group: 5, region: "서해북부" },
   { id: "DT_0008", name: "안산", lat: 37.3, lon: 126.7, group: 5, region: "서해북부" },
-  { id: "DT_0032", name: "강화대교", lat: 37.73, lon: 126.53, group: 5, region: "서해북부" },
   { id: "DT_0044", name: "영종대교", lat: 37.55, lon: 126.6, group: 5, region: "서해북부" },
   { id: "DT_0052", name: "인천송도", lat: 37.38, lon: 126.65, group: 5, region: "서해북부" },
   { id: "DT_0059", name: "백령도", lat: 37.97, lon: 124.72, group: 5, region: "서해북부" },
+  { id: "DT_0065", name: "덕적도", lat: 37.24, lon: 126.02, group: 5, region: "서해북부" },
   { id: "DT_0060", name: "연평도", lat: 37.67, lon: 125.7, group: 5, region: "서해북부" },
   { id: "DT_0064", name: "교동대교", lat: 37.78, lon: 126.3, group: 5, region: "서해북부" },
-  { id: "DT_0065", name: "덕적도", lat: 37.24, lon: 126.02, group: 5, region: "서해북부" },
-  { id: "DT_0066", name: "향화도", lat: 37.1, lon: 126.3, group: 5, region: "서해북부" },
   { id: "DT_0093", name: "소무의도", lat: 37.4, lon: 126.4, group: 5, region: "서해북부" },
 ];
 
@@ -109,6 +109,7 @@ export const TIDE_REGIONS: Record<number, { name: string; characteristic: string
 // Model-supported stations (can run AI predictions)
 export const MODEL_WAVE_STATIONS = new Set(["22101", "22108", "22183"]);
 
+// 모델 예측 지원 관측소 (전체 — group 재배치로 스케일러 매칭)
 export const MODEL_TIDE_STATIONS = new Set(
   TIDE_STATIONS.map((s) => s.id)
 );

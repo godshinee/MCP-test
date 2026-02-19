@@ -1,0 +1,114 @@
+[
+  {
+    "target": "DT_0020",
+    "target_name": "울산",
+    "ref": "DT_0056",
+    "ref_name": "부산항신항",
+    "dist_km": 71.1,
+    "actual_range": 59.8,
+    "tidebed_ref": "울산",
+    "tidebed_ref_code": "DT_0020",
+    "ratio": 0.9958,
+    "time_shift": 0.0,
+    "common_hours": 72,
+    "A": {
+      "mae": 14.32,
+      "rmse": 15.63,
+      "bias": -14.32,
+      "nmae": 23.95
+    },
+    "B": {
+      "mae": 14.27,
+      "rmse": 15.58,
+      "bias": -14.27,
+      "nmae": 23.86
+    },
+    "C": {
+      "mae": 14.29,
+      "rmse": 15.6,
+      "bias": -14.29,
+      "nmae": 23.9
+    },
+    "D1": {
+      "mae": 0.09,
+      "rmse": 0.11,
+      "bias": -0.09,
+      "nmae": 0.16
+    },
+    "D2": {
+      "mae": 10.47,
+      "rmse": 11.11,
+      "bias": -10.47,
+      "nmae": 17.52
+    },
+    "F": {
+      "mae": 10.22,
+      "rmse": 12.42,
+      "bias": -7.14,
+      "nmae": 17.09
+    },
+    "G": {
+      "mae": 5.78,
+      "rmse": 7.45,
+      "bias": 3.75,
+      "nmae": 9.66
+    },
+    "ref_ai_mae": 8.11
+  },
+  {
+    "target": "DT_0056",
+    "target_name": "부산항신항",
+    "ref": "DT_0020",
+    "ref_name": "울산",
+    "dist_km": 71.1,
+    "actual_range": 175.20000000000002,
+    "tidebed_ref": "부산항신항",
+    "tidebed_ref_code": "DT_0056",
+    "ratio": 0.9803,
+    "time_shift": -1.0,
+    "common_hours": 72,
+    "A": {
+      "mae": 6.51,
+      "rmse": 8.4,
+      "bias": -5.52,
+      "nmae": 3.72
+    },
+    "B": {
+      "mae": 5.96,
+      "rmse": 7.64,
+      "bias": -3.84,
+      "nmae": 3.4
+    },
+    "C": {
+      "mae": 6.47,
+      "rmse": 8.4,
+      "bias": -5.48,
+      "nmae": 3.69
+    },
+    "D1": {
+      "mae": 1.73,
+      "rmse": 2.04,
+      "bias": -1.72,
+      "nmae": 0.99
+    },
+    "D2": {
+      "mae": 8.52,
+      "rmse": 9.13,
+      "bias": 8.5,
+      "nmae": 4.86
+    },
+    "F": {
+      "mae": 12.89,
+      "rmse": 13.99,
+      "bias": 12.18,
+      "nmae": 7.36
+    },
+    "G": {
+      "mae": 8.11,
+      "rmse": 9.82,
+      "bias": 3.35,
+      "nmae": 4.63
+    },
+    "ref_ai_mae": 5.78
+  }
+]

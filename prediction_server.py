@@ -9,6 +9,10 @@ mcp_server.py의 모델/데이터 함수를 재사용하여 REST API로 서빙.
 """
 
 import os
+import time
+import logging
+
+logger = logging.getLogger(__name__)
 
 # API 키 설정 (import 전에 설정해야 mcp_server 모듈이 읽을 수 있음)
 os.environ.setdefault("KMA_API_KEY", "o9_I2fLXS3SfyNny12t0bA")
@@ -18,7 +22,7 @@ from datetime import datetime, timedelta
 
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from typing import Optional
 
@@ -975,6 +979,104 @@ def _none_float(val) -> float | None:
         return round(f, 4)
     except (ValueError, TypeError):
         return None
+
+
+# ---------------------------------------------------------------------------
+# DB 저장 엔드포인트 (Next.js API routes에서 fire-and-forget으로 호출)
+# ---------------------------------------------------------------------------
+
+@app.post("/wave/save-observations")
+async def wave_save_observations(request: Request):
+    """파고 관측 데이터를 DB에 저장. Next.js wave-data API route에서 호출."""
+    try:
+        body = await request.json()
+        station_id = body.get("station_id")
+        records = body.get("records", [])
+        if not station_id or not records:
+            return {"saved": 0}
+
+        rows = []
+        for r in records:
+            rows.append((
+                station_id,
+                r.get("datetime", ""),
+                _none_float(r.get("wave_height")),
+                _none_float(r.get("max_wave")),
+                _none_float(r.get("wind_speed")),
+                _none_float(r.get("wind_dir")),
+                _none_float(r.get("wave_period")),
+                _none_float(r.get("water_temp")),
+                None,  # wind_u
+                None,  # wind_v
+            ))
+
+        inserted = 0
+        with _db._write_lock:
+            conn = _db._get_conn()
+            try:
+                cursor = conn.executemany(
+                    """INSERT OR IGNORE INTO wave_observations
+                       (station_id, observed_at, wave_height, wave_max,
+                        wind_speed, wind_dir, wave_period, water_temp, wind_u, wind_v)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    rows,
+                )
+                inserted = cursor.rowcount
+                conn.commit()
+            finally:
+                conn.close()
+
+        logger.info("wave save: station=%s, received=%d, inserted=%d", station_id, len(records), inserted)
+        return {"saved": inserted, "received": len(records)}
+    except Exception as e:
+        logger.error("wave save error: %s", e)
+        return {"error": str(e), "saved": 0}
+
+
+@app.post("/tide/save-observations")
+async def tide_save_observations(request: Request):
+    """조위 관측 데이터를 DB에 저장. Next.js tide-data API route에서 호출."""
+    try:
+        body = await request.json()
+        obs_code = body.get("obs_code")
+        records = body.get("records", [])
+        if not obs_code or not records:
+            return {"saved": 0}
+
+        rows = []
+        for r in records:
+            tide_level = _none_float(r.get("tide_level"))
+            khoa_pred = _none_float(r.get("khoa_prediction"))
+            # 실측 또는 KHOA예측 중 하나라도 있어야 저장
+            if tide_level is None and khoa_pred is None:
+                continue
+            rows.append((
+                obs_code,
+                r.get("datetime", ""),
+                tide_level,
+                khoa_pred,
+            ))
+
+        inserted = 0
+        with _db._write_lock:
+            conn = _db._get_conn()
+            try:
+                cursor = conn.executemany(
+                    """INSERT OR IGNORE INTO tide_observations
+                       (obs_code, observed_at, tide_level, khoa_pred)
+                       VALUES (?, ?, ?, ?)""",
+                    rows,
+                )
+                inserted = cursor.rowcount
+                conn.commit()
+            finally:
+                conn.close()
+
+        logger.info("tide save: obs_code=%s, received=%d, inserted=%d", obs_code, len(records), inserted)
+        return {"saved": inserted, "received": len(records)}
+    except Exception as e:
+        logger.error("tide save error: %s", e)
+        return {"error": str(e), "saved": 0}
 
 
 @app.on_event("startup")

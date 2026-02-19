@@ -1,0 +1,482 @@
+[
+  {
+    "target": "DT_0017",
+    "target_name": "대산",
+    "ref": "DT_0066",
+    "ref_name": "향화도",
+    "distance_km": 14.1,
+    "tidebed_ref": "대산",
+    "time_shift_min": -8.0,
+    "range_ratio": 0.9961,
+    "common_hours": 73,
+    "actual_range": 717.4,
+    "tidebed_only": {
+      "mae": 10.31,
+      "rmse": 13.32,
+      "nmae": 1.44
+    },
+    "khoa_pred": {
+      "mae": 10.71,
+      "rmse": 13.96,
+      "nmae": 1.49
+    },
+    "tidebed_raw_corrected": {
+      "mae": 69.12,
+      "rmse": 165.21,
+      "nmae": 9.64
+    },
+    "tidebed_zm_corrected": {
+      "mae": 108.99,
+      "rmse": 156.1,
+      "nmae": 15.19
+    },
+    "residual_stats": {
+      "mean": -60.56,
+      "std": 162.85,
+      "max_abs": 719.0
+    },
+    "improvement_raw_cm": -58.81,
+    "improvement_zm_cm": -98.68,
+    "improvement_zm_pct": -957.1
+  },
+  {
+    "target": "DT_0066",
+    "target_name": "향화도",
+    "ref": "DT_0017",
+    "ref_name": "대산",
+    "distance_km": 14.1,
+    "tidebed_ref": "대산",
+    "time_shift_min": 4.0,
+    "range_ratio": 1.0166,
+    "common_hours": 73,
+    "actual_range": 860.4,
+    "tidebed_only": {
+      "mae": 201.06,
+      "rmse": 241.73,
+      "nmae": 23.37
+    },
+    "khoa_pred": {
+      "mae": 71.26,
+      "rmse": 173.74,
+      "nmae": 8.28
+    },
+    "tidebed_raw_corrected": {
+      "mae": 198.91,
+      "rmse": 236.91,
+      "nmae": 23.12
+    },
+    "tidebed_zm_corrected": {
+      "mae": 202.7,
+      "rmse": 242.08,
+      "nmae": 23.56
+    },
+    "residual_stats": {
+      "mean": -7.74,
+      "std": 11.62,
+      "max_abs": 40.6
+    },
+    "improvement_raw_cm": 2.15,
+    "improvement_zm_cm": -1.64,
+    "improvement_zm_pct": -0.8
+  },
+  {
+    "target": "DT_0043",
+    "target_name": "영흥도",
+    "ref": "DT_0093",
+    "ref_name": "소무의도",
+    "distance_km": 16.0,
+    "tidebed_ref": "영흥도",
+    "time_shift_min": 1.0,
+    "range_ratio": 1.0028,
+    "common_hours": 73,
+    "actual_range": 760.4,
+    "tidebed_only": {
+      "mae": 10.9,
+      "rmse": 13.01,
+      "nmae": 1.43
+    },
+    "khoa_pred": {
+      "mae": 10.93,
+      "rmse": 13.23,
+      "nmae": 1.44
+    },
+    "tidebed_raw_corrected": {
+      "mae": 8.27,
+      "rmse": 9.23,
+      "nmae": 1.09
+    },
+    "tidebed_zm_corrected": {
+      "mae": 3.5,
+      "rmse": 4.14,
+      "nmae": 0.46
+    },
+    "residual_stats": {
+      "mean": -8.32,
+      "std": 14.23,
+      "max_abs": 49.4
+    },
+    "improvement_raw_cm": 2.63,
+    "improvement_zm_cm": 7.4,
+    "improvement_zm_pct": 67.9
+  },
+  {
+    "target": "DT_0017",
+    "target_name": "대산",
+    "ref": "DT_0043",
+    "ref_name": "영흥도",
+    "distance_km": 31.7,
+    "tidebed_ref": "대산",
+    "time_shift_min": -8.0,
+    "range_ratio": 0.9961,
+    "common_hours": 73,
+    "actual_range": 717.4,
+    "tidebed_only": {
+      "mae": 10.31,
+      "rmse": 13.32,
+      "nmae": 1.44
+    },
+    "khoa_pred": {
+      "mae": 10.71,
+      "rmse": 13.96,
+      "nmae": 1.49
+    },
+    "tidebed_raw_corrected": {
+      "mae": 7.26,
+      "rmse": 8.06,
+      "nmae": 1.01
+    },
+    "tidebed_zm_corrected": {
+      "mae": 6.25,
+      "rmse": 7.07,
+      "nmae": 0.87
+    },
+    "residual_stats": {
+      "mean": 1.16,
+      "std": 13.18,
+      "max_abs": 32.2
+    },
+    "improvement_raw_cm": 3.05,
+    "improvement_zm_cm": 4.06,
+    "improvement_zm_pct": 39.4
+  },
+  {
+    "target": "DT_0043",
+    "target_name": "영흥도",
+    "ref": "DT_0017",
+    "ref_name": "대산",
+    "distance_km": 31.7,
+    "tidebed_ref": "영흥도",
+    "time_shift_min": 1.0,
+    "range_ratio": 1.0028,
+    "common_hours": 73,
+    "actual_range": 760.4,
+    "tidebed_only": {
+      "mae": 10.9,
+      "rmse": 13.01,
+      "nmae": 1.43
+    },
+    "khoa_pred": {
+      "mae": 10.93,
+      "rmse": 13.23,
+      "nmae": 1.44
+    },
+    "tidebed_raw_corrected": {
+      "mae": 7.78,
+      "rmse": 8.63,
+      "nmae": 1.02
+    },
+    "tidebed_zm_corrected": {
+      "mae": 3.25,
+      "rmse": 3.96,
+      "nmae": 0.43
+    },
+    "residual_stats": {
+      "mean": -7.74,
+      "std": 11.62,
+      "max_abs": 40.6
+    },
+    "improvement_raw_cm": 3.12,
+    "improvement_zm_cm": 7.65,
+    "improvement_zm_pct": 70.2
+  },
+  {
+    "target": "DT_0021",
+    "target_name": "추자도",
+    "ref": "DT_0094",
+    "ref_name": "서거차도",
+    "distance_km": 32.0,
+    "tidebed_ref": "추자도",
+    "time_shift_min": 0.0,
+    "range_ratio": 0.9957,
+    "common_hours": 73,
+    "actual_range": 298.2,
+    "tidebed_only": {
+      "mae": 6.97,
+      "rmse": 8.79,
+      "nmae": 2.34
+    },
+    "khoa_pred": {
+      "mae": 6.46,
+      "rmse": 8.22,
+      "nmae": 2.17
+    },
+    "tidebed_raw_corrected": {
+      "mae": 13.65,
+      "rmse": 14.47,
+      "nmae": 4.58
+    },
+    "tidebed_zm_corrected": {
+      "mae": 6.48,
+      "rmse": 7.58,
+      "nmae": 2.17
+    },
+    "residual_stats": {
+      "mean": -7.83,
+      "std": 6.3,
+      "max_abs": 18.4
+    },
+    "improvement_raw_cm": -6.68,
+    "improvement_zm_cm": 0.49,
+    "improvement_zm_pct": 7.0
+  },
+  {
+    "target": "DT_0008",
+    "target_name": "안산",
+    "ref": "DT_0065",
+    "ref_name": "덕적도",
+    "distance_km": 60.5,
+    "tidebed_ref": "인천송도",
+    "time_shift_min": -3.0,
+    "range_ratio": 0.986,
+    "common_hours": 73,
+    "actual_range": 781.2,
+    "tidebed_only": {
+      "mae": 11.52,
+      "rmse": 15.03,
+      "nmae": 1.47
+    },
+    "khoa_pred": {
+      "mae": 12.9,
+      "rmse": 15.78,
+      "nmae": 1.65
+    },
+    "tidebed_raw_corrected": {
+      "mae": 5.05,
+      "rmse": 6.1,
+      "nmae": 0.65
+    },
+    "tidebed_zm_corrected": {
+      "mae": 9.46,
+      "rmse": 10.91,
+      "nmae": 1.21
+    },
+    "residual_stats": {
+      "mean": -7.36,
+      "std": 12.44,
+      "max_abs": 42.4
+    },
+    "improvement_raw_cm": 6.47,
+    "improvement_zm_cm": 2.06,
+    "improvement_zm_pct": 17.9
+  },
+  {
+    "target": "DT_0065",
+    "target_name": "덕적도",
+    "ref": "DT_0008",
+    "ref_name": "안산",
+    "distance_km": 60.5,
+    "tidebed_ref": "굴업도",
+    "time_shift_min": 4.0,
+    "range_ratio": 1.0291,
+    "common_hours": 73,
+    "actual_range": 712.8,
+    "tidebed_only": {
+      "mae": 24.47,
+      "rmse": 29.41,
+      "nmae": 3.43
+    },
+    "khoa_pred": {
+      "mae": 11.21,
+      "rmse": 14.46,
+      "nmae": 1.57
+    },
+    "tidebed_raw_corrected": {
+      "mae": 14.67,
+      "rmse": 18.23,
+      "nmae": 2.06
+    },
+    "tidebed_zm_corrected": {
+      "mae": 16.61,
+      "rmse": 20.77,
+      "nmae": 2.33
+    },
+    "residual_stats": {
+      "mean": 3.94,
+      "std": 15.29,
+      "max_abs": 39.6
+    },
+    "improvement_raw_cm": 9.8,
+    "improvement_zm_cm": 7.86,
+    "improvement_zm_pct": 32.1
+  },
+  {
+    "target": "DT_0044",
+    "target_name": "영종대교",
+    "ref": "DT_0065",
+    "ref_name": "덕적도",
+    "distance_km": 61.8,
+    "tidebed_ref": "경인항",
+    "time_shift_min": 0.0,
+    "range_ratio": 0.9989,
+    "common_hours": 73,
+    "actual_range": 857.4,
+    "tidebed_only": {
+      "mae": 14.43,
+      "rmse": 17.47,
+      "nmae": 1.68
+    },
+    "khoa_pred": {
+      "mae": 13.99,
+      "rmse": 17.42,
+      "nmae": 1.63
+    },
+    "tidebed_raw_corrected": {
+      "mae": 10.48,
+      "rmse": 12.97,
+      "nmae": 1.22
+    },
+    "tidebed_zm_corrected": {
+      "mae": 8.1,
+      "rmse": 9.49,
+      "nmae": 0.94
+    },
+    "residual_stats": {
+      "mean": -7.36,
+      "std": 12.44,
+      "max_abs": 42.4
+    },
+    "improvement_raw_cm": 3.95,
+    "improvement_zm_cm": 6.33,
+    "improvement_zm_pct": 43.9
+  },
+  {
+    "target": "DT_0024",
+    "target_name": "장항",
+    "ref": "DT_0037",
+    "ref_name": "어청도",
+    "distance_km": 100.7,
+    "tidebed_ref": "장항",
+    "time_shift_min": 0.0,
+    "range_ratio": 1.0,
+    "common_hours": 73,
+    "actual_range": 649.8,
+    "tidebed_only": {
+      "mae": 8.58,
+      "rmse": 11.0,
+      "nmae": 1.32
+    },
+    "khoa_pred": {
+      "mae": 8.57,
+      "rmse": 10.98,
+      "nmae": 1.32
+    },
+    "tidebed_raw_corrected": {
+      "mae": 5.04,
+      "rmse": 6.4,
+      "nmae": 0.78
+    },
+    "tidebed_zm_corrected": {
+      "mae": 5.12,
+      "rmse": 6.26,
+      "nmae": 0.79
+    },
+    "residual_stats": {
+      "mean": 2.3,
+      "std": 12.04,
+      "max_abs": 29.4
+    },
+    "improvement_raw_cm": 3.54,
+    "improvement_zm_cm": 3.46,
+    "improvement_zm_pct": 40.3
+  },
+  {
+    "target": "DT_0037",
+    "target_name": "어청도",
+    "ref": "DT_0024",
+    "ref_name": "장항",
+    "distance_km": 100.7,
+    "tidebed_ref": "어청도",
+    "time_shift_min": 5.0,
+    "range_ratio": 0.8677,
+    "common_hours": 73,
+    "actual_range": 539.8,
+    "tidebed_only": {
+      "mae": 37.78,
+      "rmse": 44.66,
+      "nmae": 7.0
+    },
+    "khoa_pred": {
+      "mae": 9.89,
+      "rmse": 12.26,
+      "nmae": 1.83
+    },
+    "tidebed_raw_corrected": {
+      "mae": 36.49,
+      "rmse": 42.43,
+      "nmae": 6.76
+    },
+    "tidebed_zm_corrected": {
+      "mae": 36.81,
+      "rmse": 42.7,
+      "nmae": 6.82
+    },
+    "residual_stats": {
+      "mean": 0.37,
+      "std": 10.98,
+      "max_abs": 29.4
+    },
+    "improvement_raw_cm": 1.29,
+    "improvement_zm_cm": 0.97,
+    "improvement_zm_pct": 2.6
+  },
+  {
+    "target": "DT_0037",
+    "target_name": "어청도",
+    "ref": "DT_0050",
+    "ref_name": "태안",
+    "distance_km": 101.5,
+    "tidebed_ref": "어청도",
+    "time_shift_min": 5.0,
+    "range_ratio": 0.8677,
+    "common_hours": 73,
+    "actual_range": 539.8,
+    "tidebed_only": {
+      "mae": 37.78,
+      "rmse": 44.66,
+      "nmae": 7.0
+    },
+    "khoa_pred": {
+      "mae": 9.89,
+      "rmse": 12.26,
+      "nmae": 1.83
+    },
+    "tidebed_raw_corrected": {
+      "mae": 33.56,
+      "rmse": 40.47,
+      "nmae": 6.22
+    },
+    "tidebed_zm_corrected": {
+      "mae": 36.98,
+      "rmse": 43.71,
+      "nmae": 6.85
+    },
+    "residual_stats": {
+      "mean": 4.5,
+      "std": 13.78,
+      "max_abs": 32.6
+    },
+    "improvement_raw_cm": 4.22,
+    "improvement_zm_cm": 0.8,
+    "improvement_zm_pct": 2.1
+  }
+]

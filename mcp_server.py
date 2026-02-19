@@ -167,21 +167,21 @@ TIDE_STATION_INFO = {
     "DT_0017": {"name_kr": "대산", "lat": 36.98, "lon": 126.35, "group": 4, "region": "서해중부"},
     "DT_0024": {"name_kr": "장항", "lat": 36.0, "lon": 126.69, "group": 4, "region": "서해중부"},
     "DT_0037": {"name_kr": "어청도", "lat": 36.12, "lon": 125.58, "group": 4, "region": "서해중부"},
-    "DT_0042": {"name_kr": "교본초", "lat": 36.5, "lon": 126.0, "group": 4, "region": "서해중부"},
+    "DT_0042": {"name_kr": "교본초", "lat": 36.5, "lon": 126.0, "group": 3, "region": "서해중부"},  # range~288, mean~141 → G3 스케일
     "DT_0051": {"name_kr": "서천마량", "lat": 36.1, "lon": 126.5, "group": 4, "region": "서해중부"},
     # Group 5: 서해북부 (초고진폭)
     "DT_0001": {"name_kr": "인천", "lat": 37.452, "lon": 126.592, "group": 5, "region": "서해북부"},
     "DT_0002": {"name_kr": "평택", "lat": 36.967, "lon": 126.823, "group": 5, "region": "서해북부"},
     "DT_0043": {"name_kr": "영흥도", "lat": 37.258, "lon": 126.428, "group": 5, "region": "서해북부"},
     "DT_0008": {"name_kr": "안산", "lat": 37.3, "lon": 126.7, "group": 5, "region": "서해북부"},
-    "DT_0032": {"name_kr": "강화대교", "lat": 37.73, "lon": 126.53, "group": 5, "region": "서해북부"},
+    "DT_0032": {"name_kr": "강화대교", "lat": 37.73, "lon": 126.53, "group": 4, "region": "서해북부"},  # range~535, mean~304 → G4 스케일
     "DT_0044": {"name_kr": "영종대교", "lat": 37.55, "lon": 126.6, "group": 5, "region": "서해북부"},
     "DT_0052": {"name_kr": "인천송도", "lat": 37.38, "lon": 126.65, "group": 5, "region": "서해북부"},
     "DT_0059": {"name_kr": "백령도", "lat": 37.97, "lon": 124.72, "group": 5, "region": "서해북부"},
     "DT_0060": {"name_kr": "연평도", "lat": 37.67, "lon": 125.7, "group": 5, "region": "서해북부"},
     "DT_0064": {"name_kr": "교동대교", "lat": 37.78, "lon": 126.3, "group": 5, "region": "서해북부"},
     "DT_0065": {"name_kr": "덕적도", "lat": 37.24, "lon": 126.02, "group": 5, "region": "서해북부"},
-    "DT_0066": {"name_kr": "향화도", "lat": 37.1, "lon": 126.3, "group": 5, "region": "서해북부"},
+    "DT_0066": {"name_kr": "향화도", "lat": 37.1, "lon": 126.3, "group": 4, "region": "서해북부"},  # range~563, mean~316 → G4 스케일
     "DT_0093": {"name_kr": "소무의도", "lat": 37.4, "lon": 126.4, "group": 5, "region": "서해북부"},
 }
 

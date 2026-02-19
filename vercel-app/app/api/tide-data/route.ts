@@ -273,6 +273,16 @@ export async function GET(request: NextRequest) {
 
     allData.sort((a, b) => a.datetime.localeCompare(b.datetime));
 
+    // Fire-and-forget: DB에 저장
+    if (PREDICTION_API_URL && allData.length > 0) {
+      fetch(`${PREDICTION_API_URL}/tide/save-observations`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "bypass-tunnel-reminder": "true" },
+        body: JSON.stringify({ obs_code: station, records: allData }),
+        signal: AbortSignal.timeout(10000),
+      }).catch(() => {});
+    }
+
     return NextResponse.json(allData, {
       headers: {
         "Cache-Control": "s-maxage=600, stale-while-revalidate=300",

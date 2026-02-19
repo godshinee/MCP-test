@@ -1,0 +1,39 @@
+{
+  "name": "ocean-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^3.0.24",
+    "@ai-sdk/openai": "^3.0.26",
+    "@ai-sdk/react": "^3.0.81",
+    "@langchain/core": "^1.1.23",
+    "@langchain/langgraph": "^1.1.4",
+    "@langchain/ollama": "^1.2.2",
+    "ai": "^6.0.79",
+    "langchain": "^1.2.22",
+    "leaflet": "^1.9.4",
+    "next": "^15.1.0",
+    "plotly.js": "^2.35.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-leaflet": "^5.0.0",
+    "react-plotly.js": "^2.6.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/leaflet": "^1.9.21",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0"
+  }
+}

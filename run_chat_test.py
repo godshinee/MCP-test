@@ -3,8 +3,9 @@ import os
 import sys
 import asyncio
 
-os.environ["ANTHROPIC_API_KEY"] = "your-key-here"
-os.environ["KMA_API_KEY"] = "o9_I2fLXS3SfyNny12t0bA"
+# API keys should be set as environment variables before running
+# os.environ["ANTHROPIC_API_KEY"] = "your-key-here"
+# os.environ["KMA_API_KEY"] = "your-key-here"
 
 from mcp_client_chat import MCPChatClient
 

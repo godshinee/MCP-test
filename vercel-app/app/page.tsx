@@ -5,13 +5,16 @@ import WaveTab from "@/components/WaveTab";
 import TideTab from "@/components/TideTab";
 import MapViewWrapper from "@/components/MapViewWrapper";
 import StationModal from "@/components/StationModal";
+import ValidationModal from "@/components/ValidationModal";
 import type { ModalStation } from "@/components/StationModal";
+import type { ValidationStation } from "@/components/ValidationModal";
 
 type View = "map" | "tide" | "wave";
 
 export default function Home() {
   const [activeView, setActiveView] = useState<View>("map");
   const [modalStation, setModalStation] = useState<ModalStation | null>(null);
+  const [validationStation, setValidationStation] = useState<ValidationStation | null>(null);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
@@ -36,6 +39,7 @@ export default function Home() {
       <div className="mb-4 rounded-lg border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-700">
         <strong>안내:</strong> 지도에서 관측소를 클릭하면 상세 데이터를 볼 수 있습니다.
         AI 예보가 지원되는 관측소는 <span className="font-semibold text-amber-600">노란 테두리</span>로 표시됩니다.
+        {" "}<span className="text-red-600 font-semibold">빨간 사각형(■)</span>은 TideBED 격자 검증 지점입니다.
       </div>
 
       {/* Tab navigation */}
@@ -74,7 +78,10 @@ export default function Home() {
       {/* Tab content */}
       <main>
         {activeView === "map" && (
-          <MapViewWrapper onStationClick={(s) => setModalStation(s)} />
+          <MapViewWrapper
+            onStationClick={(s) => setModalStation(s)}
+            onGridClick={(s) => setValidationStation(s)}
+          />
         )}
         {activeView === "tide" && <TideTab />}
         {activeView === "wave" && <WaveTab />}
@@ -85,6 +92,14 @@ export default function Home() {
         <StationModal
           station={modalStation}
           onClose={() => setModalStation(null)}
+        />
+      )}
+
+      {/* Validation modal (grid click) */}
+      {validationStation && (
+        <ValidationModal
+          station={validationStation}
+          onClose={() => setValidationStation(null)}
         />
       )}
 

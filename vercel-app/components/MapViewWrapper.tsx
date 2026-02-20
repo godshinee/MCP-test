@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import type { MapStation } from "./MapView";
+import type { ValidationStation } from "./ValidationModal";
 
 const MapView = dynamic(() => import("./MapView"), {
   ssr: false,
@@ -23,8 +24,9 @@ const MapView = dynamic(() => import("./MapView"), {
 
 interface MapViewWrapperProps {
   onStationClick: (station: MapStation) => void;
+  onGridClick?: (station: ValidationStation) => void;
 }
 
-export default function MapViewWrapper({ onStationClick }: MapViewWrapperProps) {
-  return <MapView onStationClick={onStationClick} />;
+export default function MapViewWrapper({ onStationClick, onGridClick }: MapViewWrapperProps) {
+  return <MapView onStationClick={onStationClick} onGridClick={onGridClick} />;
 }
